@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1:1 Personal Training</title>
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #e4e4e7;
+            background-color: #09090b;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* TOP NAVIGATION BAR & MENU BUTTON */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #27272a;
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand-mini {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #f4f4f5;
+        }
+        .menu-trigger {
+            background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
+            color: #f4f4f5;
+            border: 1px solid #3f3f46;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .menu-trigger:hover {
+            border-color: #a1a1aa;
+            background: #27272a;
+        }
+
+        /* SLIDE-OUT DRAWER OVERLAY & PANEL */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(3px);
+            z-index: 190;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .menu-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 85vw;
+            height: 100vh;
+            background: linear-gradient(180deg, #141417 0%, #09090b 100%);
+            border-left: 1px solid #27272a;
+            z-index: 200;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: -12px 0 35px rgba(0, 0, 0, 0.75);
+            transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+        }
+        .menu-drawer.open {
+            right: 0;
+        }
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #27272a;
+            margin-bottom: 1.5rem;
+        }
+        .drawer-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a1a1aa;
+        }
+        .close-btn {
+            background: transparent;
+            border: 1px solid #3f3f46;
+            color: #e4e4e7;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-btn:hover {
+            border-color: #a1a1aa;
+            background: #27272a;
+        }
+        .menu-group {
+            margin-bottom: 1.75rem;
+        }
+        .menu-group-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #71717a;
+            margin-bottom: 0.65rem;
+            padding-left: 0.5rem;
+        }
+        .menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .menu-list a {
+            display: block;
+            padding: 0.65rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e4e4e7;
+            transition: background 0.15s, color 0.15s;
+        }
+        .menu-list a:hover {
+            background: #18181b;
+            color: #ffffff;
+        }
+
+        /* HEADER */
+        header {
+            background: radial-gradient(circle at top center, #27272a 0%, #09090b 80%);
+            border-bottom: 1px solid #27272a;
+            padding: 4rem 5% 3.5rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.8px;
+            background: linear-gradient(180deg, #ffffff 25%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* MAIN PROGRAM LIST (VERTICAL STACK: CHEAPEST TO MOST EXPENSIVE) */
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3.5rem 5% 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* METALLIC PROGRAM CARDS */
+        .program-card {
+            background: linear-gradient(160deg, #18181b 0%, #101013 100%);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .program-card:hover {
+            border-color: #52525b;
+            transform: translateY(-2px);
+        }
+        .program-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a1a1aa;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+        .program-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .price {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0.75rem 0;
+        }
+        .price span {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #71717a;
+        }
+        .program-desc {
+            color: #a1a1aa;
+            font-size: 0.98rem;
+            margin-bottom: 1.25rem;
+        }
+        .feature-list {
+            list-style: none;
+            border-top: 1px solid #27272a;
+            padding-top: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+        .feature-list li {
+            margin-bottom: 0.6rem;
+            color: #d4d4d8;
+            font-size: 0.95rem;
+        }
+        .feature-list li::before {
+            content: "✓ ";
+            color: #e4e4e7;
+            font-weight: 900;
+            margin-right: 0.4rem;
+        }
+
+        /* HYPERLINK BUTTONS AT BOTTOM OF EACH PROGRAM */
+        .action-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .btn-form {
+            background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
+            color: #e4e4e7;
+            border: 1px solid #3f3f46;
+            padding: 0.85rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            display: block;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .btn-form:hover {
+            border-color: #a1a1aa;
+            background: #27272a;
+        }
+        .btn-purchase {
+            background: linear-gradient(145deg, #f4f4f5 0%, #a1a1aa 100%);
+            color: #09090b;
+            border: 1px solid #ffffff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-align: center;
+            display: block;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+            transition: transform 0.15s, filter 0.2s;
+        }
+        .btn-purchase:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* HOW IT WORKS SECTION */
+        .process-section {
+            margin-top: 2rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #27272a;
+        }
+        .process-heading {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .step-card {
+            background: linear-gradient(160deg, #18181b 0%, #101013 100%);
+            border: 1px solid #27272a;
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .step-badge {
+            background: linear-gradient(145deg, #f4f4f5 0%, #a1a1aa 100%);
+            color: #09090b;
+            font-weight: 900;
+            font-size: 0.9rem;
+            min-width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.15rem;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: #050507;
+            border-top: 1px solid #18181b;
+            color: #71717a;
+            text-align: center;
+            padding: 2.5rem 5%;
+            font-size: 0.88rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+        .footer-links a:hover {
+            color: #e4e4e7;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.25rem; }
+            .action-links { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-bar">
+        <a href="#" class="brand-mini">1:1 Personal Training</a>
+        <button class="menu-trigger" onclick="toggleMenu(true)">&#9776; Menu</button>
+    </nav>
+
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu(false)"></div>
+
+    <aside class="menu-drawer" id="menuDrawer">
+        <div>
+            <div class="drawer-header">
+                <span class="drawer-title">Menu</span>
+                <button class="close-btn" onclick="toggleMenu(false)">&times;</button>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-group-label">Navigation</div>
+                <ul class="menu-list">
+                    <li><a href="#tiers" onclick="toggleMenu(false)">Coaching Tiers</a></li>
+                    <li><a href="#process" onclick="toggleMenu(false)">How It Works</a></li>
+                    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSck3s9j-EgUJLGuru-XPMh_bo4673s2-5QZ2WVe5X52HYzKlA/viewform" target="_blank" rel="noopener noreferrer" onclick="toggleMenu(false)">Apply / Intake Form</a></li>
+                    <li><a href="mailto:carrerod0320@gmail.com" onclick="toggleMenu(false)">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-group-label">Policies &amp; Legal</div>
+                <ul class="menu-list">
+                    <li><a href="legal.html#medical" onclick="toggleMenu(false)">Medical &amp; Nutrition Disclaimer</a></li>
+                    <li><a href="legal.html#terms" onclick="toggleMenu(false)">Subscription &amp; Cancellation Terms</a></li>
+                    <li><a href="legal.html#privacy" onclick="toggleMenu(false)">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="font-size: 0.78rem; color: #52525b; padding-top: 1rem; border-top: 1px solid #18181b;">
+            &copy; 2026 1:1 Personal Training
+        </div>
+    </aside>
+
+    <header>
+        <h1>1:1 Personal Training</h1>
+    </header>
+
+    <main id="tiers">
+        <!-- TIER 1: CHEAPEST -->
+        <div class="program-card">
+            <span class="program-tag">Online Coaching</span>
+            <h2 class="program-title">Athletic Physique &amp; Fat Loss</h2>
+            <div class="price">$150<span> / month</span></div>
+            <p class="program-desc">Structured 12-week body recomposition and sustainable weight-loss coaching.</p>
+            <ul class="feature-list">
+                <li>Custom Split/Cardio &amp; Personalized Calorie/Macro Plans</li>
+                <li>Weekly Check-Ins &amp; Form Video Reviews</li>
+                <li>Detailed Exercise Execution &amp; Video Form Library</li>
+                <li>Direct Messaging Support</li>
+            </ul>
+            <div class="action-links">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSck3s9j-EgUJLGuru-XPMh_bo4673s2-5QZ2WVe5X52HYzKlA/viewform" target="_blank" rel="noopener noreferrer" class="btn-form">Fill Out Form</a>
+                <a href="https://buy.stripe.com/aFa4gzc5vg100Um7GLaAw00" target="_blank" rel="noopener noreferrer" class="btn-purchase">Purchase Now</a>
+            </div>
+        </div>
+
+        <!-- TIER 2: MID-TIER -->
+        <div class="program-card">
+            <span class="program-tag">Online Coaching</span>
+            <h2 class="program-title">Accelerated Physique &amp; Photoshoot Prep</h2>
+            <div class="price">$250<span> / month</span></div>
+            <p class="program-desc">High-precision 12-to-20-week transformation and photoshoot prep for accelerated physique results.</p>
+            <ul class="feature-list">
+                <li>Tier 1 Features</li>
+                <li>Custom Meal Plan Templates &amp; Grocery Guides</li>
+                <li>Twice-Weekly Check-ins &amp; Bi-Weekly Macro Adjustments</li>
+                <li>Travel, Dining-Out &amp; Social Event Macro Guides</li>
+            </ul>
+            <div class="action-links">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSck3s9j-EgUJLGuru-XPMh_bo4673s2-5QZ2WVe5X52HYzKlA/viewform" target="_blank" rel="noopener noreferrer" class="btn-form">Fill Out Form</a>
+                <a href="https://buy.stripe.com/3cIbJ19Xn6qqdH82mraAw01" target="_blank" rel="noopener noreferrer" class="btn-purchase">Purchase Now</a>
+            </div>
+        </div>
+
+        <!-- TIER 3: MOST EXPENSIVE -->
+        <div class="program-card">
+            <span class="program-tag">Online and Local Coaching</span>
+            <h2 class="program-title">Hybrid VIP &amp; Competition Prep</h2>
+            <div class="price">$400<span> / month</span></div>
+            <p class="program-desc">Full online nutrition and programming paired with hands-on local training sessions.</p>
+            <ul class="feature-list">
+                <li>Tier 1 and Tier 2 Features</li>
+                <li>1–2 In-Person Sessions Per Week (Local Clients Only)</li>
+                <li>In-Person Competition Prep (Both powerlifting &amp; bodybuilding)</li>
+                <li>Live Posing, Form Tune-Ups, Peak Week, &amp; Show-Day Strategy Sessions</li>
+            </ul>
+            <div class="action-links">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSck3s9j-EgUJLGuru-XPMh_bo4673s2-5QZ2WVe5X52HYzKlA/viewform" target="_blank" rel="noopener noreferrer" class="btn-form">Fill Out Form</a>
+                <a href="https://buy.stripe.com/7sY5kDc5vaGGcD42mraAw02" target="_blank" rel="noopener noreferrer" class="btn-purchase">Purchase Now</a>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section id="process" class="process-section">
+            <h2 class="process-heading">How It Works</h2>
+            <div class="step-card">
+                <div class="step-badge">1</div>
+                <div>
+                    <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:0.25rem;">Apply via Intake Form</h3>
+                    <p style="color:#a1a1aa; font-size:0.95rem;">Complete the short 1:1 client application form to share your goals, training history, and any questions before purchasing.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">2</div>
+                <div>
+                    <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:0.25rem;">Sign Waiver &amp; Consult</h3>
+                    <p style="color:#a1a1aa; font-size:0.95rem;">Book your intro consultation using the Calendly link provided upon form submission and complete your coaching agreement.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">3</div>
+                <div>
+                    <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:0.25rem;">Start Programming</h3>
+                    <p style="color:#a1a1aa; font-size:0.95rem;">Complete checkout for your selected tier and receive your custom training split, nutrition targets, and weekly check-in schedule.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="legal.html#medical">Medical Disclaimer</a>
+            <a href="legal.html#terms">Subscription Terms</a>
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="mailto:carrerod0320@gmail.com">Contact</a>
+        </div>
+        <p>1:1 Personal Training &bull; &copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleMenu(open) {
+            const drawer = document.getElementById('menuDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            if (open) {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+            } else {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+            }
+        }
+    </script>
+
+</body>
+</html>

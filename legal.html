@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies &amp; Legal | 1:1 Personal Training</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #e4e4e7;
+            background-color: #09090b;
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(9, 9, 11, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #27272a;
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-link {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #f4f4f5;
+            border: 1px solid #3f3f46;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            background: #18181b;
+            transition: border-color 0.2s;
+        }
+        .back-link:hover {
+            border-color: #a1a1aa;
+        }
+        header {
+            background: radial-gradient(circle at top center, #27272a 0%, #09090b 80%);
+            border-bottom: 1px solid #27272a;
+            padding: 3.5rem 5% 3rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ffffff 25%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 3rem 5% 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .legal-card {
+            background: linear-gradient(160deg, #18181b 0%, #101013 100%);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 2.25rem;
+            scroll-margin-top: 80px;
+        }
+        .legal-card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #27272a;
+        }
+        .legal-card p {
+            color: #a1a1aa;
+            font-size: 0.96rem;
+            margin-bottom: 1rem;
+        }
+        .legal-card p:last-child {
+            margin-bottom: 0;
+        }
+        .site-footer {
+            background: #050507;
+            border-top: 1px solid #18181b;
+            color: #71717a;
+            text-align: center;
+            padding: 2.5rem 5%;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-bar">
+        <a href="index.html" class="back-link">&larr; Back to Programs</a>
+        <span style="font-size: 0.85rem; color: #71717a; font-weight: 700;">1:1 Personal Training</span>
+    </nav>
+
+    <header>
+        <h1>Policies &amp; Legal</h1>
+    </header>
+
+    <main>
+        <section id="medical" class="legal-card">
+            <h2>Medical &amp; Nutrition Disclaimer</h2>
+            <p>All training programs, macro targets, and fitness coaching provided by 1:1 Personal Training are for educational and fitness purposes only. Coaching services do not constitute medical advice, medical nutrition therapy, diagnosis, or treatment.</p>
+            <p>You should consult a licensed physician and obtain medical clearance before beginning any exercise program or making significant dietary changes, especially if you have pre-existing injuries, cardiovascular conditions, or metabolic disorders. By participating in coaching, you assume full responsibility for your physical health and safety.</p>
+        </section>
+
+        <section id="terms" class="legal-card">
+            <h2>Subscription &amp; Cancellation Terms</h2>
+            <p><strong>Billing &amp; Commitment:</strong> Coaching plans are billed monthly via Stripe on your enrollment date. Because custom workout splits and nutrition protocols require upfront programming labor, all completed billing cycles are non-refundable once programming has been delivered.</p>
+            <p><strong>7-Day Cancellation Policy:</strong> You may cancel or pause your recurring coaching subscription at any time by emailing <a href="mailto:carrerod0320@gmail.com" style="color:#f4f4f5; text-decoration:underline;">carrerod0320@gmail.com</a> at least <strong>7 days prior</strong> to your next scheduled billing date. Requests received within 7 days of renewal will take effect the following billing cycle.</p>
+        </section>
+
+        <section id="privacy" class="legal-card">
+            <h2>Privacy Policy</h2>
+            <p><strong>Data Collection:</strong> I collect personal information you voluntarily submit through our Google Forms intake application, check-in forms, and Calendly booking links, including your name, email address, phone number, training history, and optional progress photos.</p>
+            <p><strong>How Your Data Is Used:</strong> Your intake details and check-in photos are kept strictly confidential and used solely to build and adjust your coaching program. Payment details are processed securely through Stripe; 1:1 Personal Training never stores or views your full credit card or bank account numbers. I will never sell or rent client data to third parties.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>1:1 Personal Training &bull; &copy; 2026 All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
